@@ -1,62 +1,154 @@
-Welcome to the Jabverwock wiki!
+# HTML
+HTML tags are express by class.
 
-### HTML tags
-#### code blocking
-HTML tag make by ruby so that easy to organize html (,css, js) code.
+## new
+making tag ( = make instance)
+```ruby
+HTML.new
+```
+>[result]
+>>```
+> ><html>
+>></html>
+> >```
+
+## content
+add content to tag.
+
+```ruby
+   pp = P.new
+   pp.content = "Hello world!"
+
+or
+
+   pp = P.new.contentIs "Hello world!"
+
+off course, same.
+    hi = "Hello world!"
+    pp = P.new.contentIs hi
+
+```
+>[result]
+>>```html
+>>	<p>Hwllow world!</p>
+>>```
+
+## addChild
+add child element.
+```ruby
+head = HEAD.new
+html.addChild head
+```
+>[result]
+>>```html
+>>	<html>
+>>		<head>
+>>		</head>
+>>	</html>
+>>```
+
+
+addChildren is adding some elements.
+
+```ruby
+head = HEAD.new
+body = BODY.new
+html.addChildren head, body
+```
+>[result]
+>>```html
+>>	<html>
+>>		<head>
+>>		</head>
+>>		<body>
+>>		</body>
+>>	</html>
+>>```
+
+
+
+## addMember
+add member element.
+```ruby
+   html.addMember head
+```
+>[result]
+>>```html
+>>	<html>
+>>	</html>
+>>	<head>
+>>	</head>
+>>```
+
+addMembers is adding some elements.
+
+```ruby
+head = HEAD.new
+body = BODY.new
+html.addMembers head, body
+```
+>[result]
+>>```html
+>>	<html>
+>>	</html>
+>>	<head>
+>>	</head>
+>>	<body>
+>>	</body>
+>>```
+
+## Tag export
+HTML tag class can export as string.
 
  ```ruby
- 
-  [exp.1]
-  
-  html= HTML.new
-  head = HEAD.new
-  
-  title = TITLE.new
-  title.content = "This is my first page"
-  head.addChild title
-  
-  body = BODY.new
-  c = HEADING.new.contentIs "Hello world" 
-  body.addChild c
+bold = B.new.contentIs "test"
 
-  html.addChild head
-  html.addChild body
-  
-  
-------------------------------------------------------
-  
-  [exp.2]
-  
-  def self.header
-    head = HEAD.new
-    
-    title = TITLE.new
-    title.content = "This is my first page"
-    head.addChild title
-    head
-  end
-  
-  def self.bodies
-    body = BODY.new
-    c = HEADING.new.contentIs "Hello world" 
-    body.addChild c
-    body
-  end
-
-  html= HTML.new
-  html.addChildren header, bodies
+pp = P.new.contentIs "This is #{bold.tgStr}"
+body.addChild pp
  ```
->[result] exp.1 and exp.2 express same html.
+>[result]
 >>```
-<html>
-	<head>
-		<title>This is my first page</title>
-  </head>
-  <body>
-		<h1>Hello world</h1>
-  </body>
-</html>
+>><p>This is <b>test</b></p>
+>>```
+
+
+	
+## Heading tag
+heading tag can use argument for the level.
+
+```ruby
+html= HTML.new
+
+body = BODY.new
+h1 = HEADING.new.contentIs "Hello world!"
+h2 = HEADING.new(2).contentIs "See you again"
+
+body.addChildren h1,h2
+html.addChild body
 ```
+>[result]
+>>```html
+>><html>
+>>    <body>
+>>	<h1>Hello world!</h1>
+>>	<h2>See you again</h2>
+>>    </body>
+>></html>
+>>```
 
+## Break
+you can insert break tag by two way.
+one is use Class (tgStr), another is string (Global constant).
 
-#### Headiing
+ ```ruby
+br = BR.new
+p1 = P.new.contentIs "this is " << br.tgStr << "br class"
+p2 = P.new.contentIs "this is #{$BR}br string"
+  
+body.addChildren p1, p2
+ ```
+>[result]
+>>```html
+>><p>this is <br>br class</p>
+>><p>this is <br>br string</p>
+>>```
