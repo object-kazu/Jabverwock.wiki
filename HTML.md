@@ -8,9 +8,9 @@ HTML.new
 ```
 >[result]
 >>```
-> ><html>
+>><html>
 >></html>
-> >```
+>>```
 
 ## content
 add content to tag.
@@ -138,7 +138,7 @@ html.addChild body
 
 ## Break
 you can insert break tag by two way.
-one is use Class (tgStr), another is string (Global constant).
+one is use Class (tgStr), another is string (Global constant, $BR).
 
  ```ruby
 br = BR.new
@@ -152,3 +152,15 @@ body.addChildren p1, p2
 >><p>this is <br>br class</p>
 >><p>this is <br>br string</p>
 >>```
+
+br tag sometimes need for end of tag.
+withBreak method is useful.
+
+ ```ruby
+p3 = P.new.contentIs("this is last").withBreak
+ ```
+>[result]
+>>```
+>><p>this is last</p><br>
+>>```
+
