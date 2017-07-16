@@ -1,8 +1,11 @@
-# HTML
 HTML tags are express by class.
 
-## new
-making tag ( = make instance)
+# new(level)
+Making tag ( = make instance)  
+Level is only need in the case of Heading tag (default = 1).  
+In other case, level is ignored.  
+
+*__level__*: int(1 ~ 6), heading level
 ```ruby
 HTML.new
 ```
@@ -12,9 +15,9 @@ HTML.new
 >></html>
 >>```
 
-## content
-add content to tag.
-
+# content(str)
+add content to tag.  
+*__str__*: string, tag content
 ```ruby
    pp = P.new
    pp.content = "Hello world!"
@@ -33,7 +36,7 @@ off course, same.
 >>	<p>Hwllow world!</p>
 >>```
 
-## addChild
+# addChild
 add child element.
 ```ruby
 head = HEAD.new
@@ -67,7 +70,7 @@ html.addChildren head, body
 
 
 
-## addMember
+# addMember
 add member element.
 ```ruby
    html.addMember head
@@ -97,7 +100,7 @@ html.addMembers head, body
 >>	</body>
 >>```
 
-## Tag export
+# Tag export
 HTML tag class can export as string.
 
  ```ruby
@@ -112,8 +115,8 @@ body.addChild pp
 >>```
 
 
-	
-## Heading tag
+
+# Heading tag
 heading tag can use argument for the level.
 
 ```ruby
@@ -136,7 +139,7 @@ html.addChild body
 >></html>
 >>```
 
-## Break
+# Break
 you can insert break tag by two way.
 one is use Class (tgStr), another is string (Global constant, $BR).
 
@@ -144,7 +147,7 @@ one is use Class (tgStr), another is string (Global constant, $BR).
 br = BR.new
 p1 = P.new.contentIs "this is " << br.tgStr << "br class"
 p2 = P.new.contentIs "this is #{$BR}br string"
-  
+
 body.addChildren p1, p2
  ```
 >[result]
@@ -163,4 +166,3 @@ p3 = P.new.contentIs("this is last").withBreak
 >>```
 >><p>this is last</p><br>
 >>```
-
