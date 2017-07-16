@@ -179,3 +179,14 @@ p3 = P.new.contentIs("this is last").withBreak
 >>```
 >><p>this is last</p><br>
 >>```
+
+
+br tag also has content.  
+
+```ruby
+br = BR.new.contentIs "this is test"
+ ```
+>[result]
+>>```
+>> this is test<br>
+>>```
