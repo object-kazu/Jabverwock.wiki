@@ -1,11 +1,12 @@
 HTML tags are express by class.
 
-# new(level)
+# method
+## new (level)
 Making tag ( = make instance)  
 Level is only need in the case of Heading tag (default = 1).  
 In other case, level is ignored.  
 
-*__level__*: int(1 ~ 6), heading level
+*__level__* :  int (1 ~ 6), heading level
 ```ruby
 HTML.new
 ```
@@ -15,9 +16,9 @@ HTML.new
 >></html>
 >>```
 
-# content(str)
+## content (str)
 add content to tag.  
-*__str__*: string, tag content
+*__str__* : string, tag content
 ```ruby
    pp = P.new
    pp.content = "Hello world!"
@@ -36,8 +37,9 @@ off course, same.
 >>	<p>Hwllow world!</p>
 >>```
 
-# addChild
-add child element.
+## addChild (elem)
+*__elem__* : element, add child element.
+
 ```ruby
 head = HEAD.new
 html.addChild head
@@ -51,12 +53,17 @@ html.addChild head
 >>```
 
 
-addChildren is adding some elements.
+## addChildren (*elem)
+*__*elem__* : array, adding some elements.
 
 ```ruby
 head = HEAD.new
 body = BODY.new
 html.addChildren head, body
+
+or
+
+html.addChildren [head, body]
 ```
 >[result]
 >>```html
@@ -70,8 +77,9 @@ html.addChildren head, body
 
 
 
-# addMember
-add member element.
+## addMember (elem)
+*__elem__* : element, add it as member.
+
 ```ruby
    html.addMember head
 ```
@@ -83,12 +91,17 @@ add member element.
 >>	</head>
 >>```
 
-addMembers is adding some elements.
+## addMembers (*elem)
+*__elem__* : adding some elements.
 
 ```ruby
 head = HEAD.new
 body = BODY.new
 html.addMembers head, body
+
+or
+
+html.addMembers [head, body]
 ```
 >[result]
 >>```html
@@ -100,7 +113,7 @@ html.addMembers head, body
 >>	</body>
 >>```
 
-# Tag export
+## tgStr
 HTML tag class can export as string.
 
  ```ruby
@@ -116,7 +129,7 @@ body.addChild pp
 
 
 
-# Heading tag
+# Heading
 heading tag can use argument for the level.
 
 ```ruby
@@ -140,7 +153,7 @@ html.addChild body
 >>```
 
 # Break
-you can insert break tag by two way.
+you can insert break tag by two way.  
 one is use Class (tgStr), another is string (Global constant, $BR).
 
  ```ruby
@@ -156,7 +169,7 @@ body.addChildren p1, p2
 >><p>this is <br>br string</p>
 >>```
 
-br tag sometimes need for end of tag.
+br tag sometimes need for end of tag.  
 withBreak method is useful.
 
  ```ruby
