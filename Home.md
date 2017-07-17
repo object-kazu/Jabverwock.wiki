@@ -2,4 +2,6 @@
 
 - [HTML](HTML)
 - [Tag Attribute](TagAttribute)
+- [Variable](Variable)
+- [Press](Press)
 

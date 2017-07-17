@@ -61,9 +61,6 @@ head = HEAD.new
 body = BODY.new
 html.addChildren head, body
 
-or
-
-html.addChildren [head, body]
 ```
 >[result]
 >>```html
@@ -76,6 +73,57 @@ html.addChildren [head, body]
 >>```
 
 
+
+ ```ruby
+  $PAGES =  %w(home about contact)
+
+  def self.header
+    head = HEAD.new
+    
+    title = TITLE.new
+    title.content = "This is my first page"
+    head.addChild title
+
+    head
+  end
+
+  def self.aList    
+    arr = []
+    $PAGES.each do |a|
+      tdash = "www:" << a
+      t = A.new.contentIs(a.capitalize).attr(:href, tdash)
+      arr << t
+    end
+    arr
+  end
+  
+  def self.bodier
+    body = BODY.new    
+    heading = HEADING.new(1).contentIs 'This is addChildren test'
+    
+    body.addChild heading
+    body.addChildren aList    
+    body
+  end
+  
+  html= HTML.new
+  html.addChildren header, bodier
+
+ ```
+>[result]
+>>```
+>><html>
+>>   <head>
+>>     <title>This is my first page</title>
+>>   </head>
+>>   <body>
+>>     <h1>This is addChildren test</h1>
+>>     <a href="www:home">Home</a>
+>>     <a href="www:about">About</a>
+>>     <a href="www:contact">Contact</a>	
+>>    </body>
+>></html>
+>>```
 
 ## addMember (elem)
 *__elem__* : element, add it as member.
@@ -126,7 +174,6 @@ body.addChild pp
 >>```
 >><p>This is <b>test</b></p>
 >>```
-
 
 
 # Heading
