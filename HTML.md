@@ -175,8 +175,9 @@ body.addChild pp
 >><p>This is <b>test</b></p>
 >>```
 
-
-# Heading
+# Class
+## Heading
+<h1> ~ <h6>  
 heading tag can use argument for the level.
 
 ```ruby
@@ -199,7 +200,8 @@ html.addChild body
 >></html>
 >>```
 
-# Break
+## Break
+<br>  
 you can insert break tag by two way.  
 one is use Class (tgStr), another is string (Global constant, $BR).
 
