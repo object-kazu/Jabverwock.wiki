@@ -74,6 +74,84 @@
 >></html>
 >>```
 
+## LI_Multi
+li_multi express list with multi line element.
+
+<li>\n</li>
+
+ ```ruby
+  def self.itemList (item)
+    arr = []
+    unless item.is_a? Array
+      l = LI.new.contentIs item
+      arr.append l
+      return arr
+    end
+    
+    if item.count > 0
+      item.each do |i|
+        l = LI.new.contentIs i     
+        arr.append l 
+      end
+    end
+
+    arr
+  end
+  
+  def self.mList(title, *items)
+    lm = LI_multi.new.contentIs title
+    ul = UL.new
+    l1 = itemList items
+    ul.addChildren l1
+    lm.addChild ul
+    lm    
+  end
+  
+  def self.orderList()
+    o = OL.new
+    ml = mList("Food", "a","b","c")
+    mm = mList("Toy","1","2","3")
+    o.addChildren [ml, mm]
+    o
+  end
+  
+  def self.bodier
+    body = BODY.new
+    body.addChild orderList
+    body
+  end
+  
+  html.addChild bodier
+
+ ```
+>[result]
+>>```
+>><html>
+>>	<body>
+>>		<ol>
+>>			<li>
+>>				Food
+>>				<ul>
+>>					<li>a</li>
+>>					<li>b</li>
+>>					<li>c</li>
+>>				</ul>
+>>			</li>
+>>			<li>
+>>				Toy
+>>				<ul>
+>>					<li>1</li>
+>>					<li>2</li>
+>>					<li>3</li>
+>>				</ul>
+>>			</li>
+>>		</ol>
+>>	</body>
+>></html>
+>>```
+
+
+
 ## UL
 <ul></ul>
 

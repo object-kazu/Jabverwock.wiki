@@ -163,6 +163,7 @@ html.addMembers [head, body]
 
 ## tgStr
 HTML tag class can export as string.
+you want to write case of tag in tag.
 
  ```ruby
 bold = B.new.contentIs "test"
@@ -174,6 +175,30 @@ body.addChild pp
 >>```
 >><p>This is <b>test</b></p>
 >>```
+
+another case, 
+
+ ```ruby
+  
+  a = A.new.contentIs("test").attr(:href,"www://")
+  pp = P.new.contentIs "What is this? #{a.tgStr}"
+
+  body = BODY.new
+  body.addChild pp
+
+  html= HTML.new  
+  html.addChild body
+
+ ```
+>[result]
+>>```
+>><html>
+>>	<body>
+>>		<p>What is this? <a href="www://">test</a></p>
+>>	</body>
+>></html>
+>>```
+
 
 # Class
 ## Heading
