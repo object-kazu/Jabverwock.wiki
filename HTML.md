@@ -202,7 +202,7 @@ another case,
 
 # Class
 ## Heading
-<h1> ~ <h6>  
+`<h1> ~ <h6>`  
 heading tag can use argument for the level.
 
 ```ruby
@@ -226,7 +226,7 @@ html.addChild body
 >>```
 
 ## Break
-<br>  
+`<br>`  
 you can insert break tag by two way.  
 one is use Class (tgStr), another is string (Global constant, $BR).
 
