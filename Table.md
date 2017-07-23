@@ -80,6 +80,29 @@ ex 2)
 >></html>
 >>```
 
+## rowSpan and colSpan
+this is string class method  
+usage: "test".rowSpan(2)
+
+ ```ruby
+    t = JWTable.new
+	t.caption "test"
+	hl = %w(name address tel)
+            
+	t.headerList hl
+	t.addRows ["line1".rowSpan(2), "shi", "tokyo", "03000000"]
+	t.addRows ["line2", "shi2", "tokyo2", "030000002"]   
+ ```
+>[result]
+>>```
+>><table>
+>>	<caption>test</caption>
+>>	<tr>\n<th></th><th>name</th><th>address</th><th>tel</th>\n</tr>
+>>	<tr>\n<td rowspan=\"2\">line1</td><td>shi</td><td>tokyo</td><td>03000000</td>\n</tr>
+>>	<tr>\n<td>line2</td><td>shi2</td><td>tokyo2</td><td>030000002</td>\n</tr>
+>></table>
+>>```
+	
 # class
 ## Table
 
