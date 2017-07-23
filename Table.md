@@ -7,17 +7,17 @@
  ```ruby
       t = JWTable.new
       t.caption "test"
-      t.headerList = ["name","address","tel"]
+      t.headerList ["name","address","tel"]
  ```
 >[result]
 >>```
 >><table>
->> <caption>test</caption>
->> <tr>\n<th></th><th>name</th><th>address</th><th>tel</th>\n</tr>
+>>    <caption>test</caption>
+>>    <tr>\n<th></th><th>name</th><th>address</th><th>tel</th>\n</tr>
 >></table>
 >>```
 
-## addRow (arr)
+## addRows (arr)
 *__arr__* : array, add row data
 
  ```ruby
@@ -29,8 +29,8 @@
 >[result]
 >>```
 >><table>
->> <caption>test</caption>
->> <tr>\n<td>line1</td><td>shi</td><td>tokyo</td><td>03000000</td>\n</tr>
+>>    <caption>test</caption>
+>>    <tr>\n<td>line1</td><td>shi</td><td>tokyo</td><td>03000000</td>\n</tr>
 >></table>
 >>```
 
