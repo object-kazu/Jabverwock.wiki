@@ -105,6 +105,6 @@ usage: "test".rowSpan(2)
 	
 # class
 ## Table
-
+Table class include several tags, such as caption, td, th, tr.
 
 
