@@ -26,7 +26,7 @@ css is insert in head tag so that you should 'addchild head'.
   
   html= HTML.new
   
-  #html.addChild header
+  #html.addChild header  <===
   html.addChild bodier
 
  ```
@@ -41,23 +41,11 @@ css is insert in head tag so that you should 'addchild head'.
 
  ```ruby
   def self.header
-    head = HEAD.new
-    
-    title = TITLE.new
-    title.content = "This is my first page"
-    head.addChild title
-
-    head
+   ***
   end
   
   def self.bodier
-    body = BODY.new    
-    heading = HEADING.new(1).contentIs "Home page"
-    heading.css.color("green")
-    
-    body.addChild heading
-    
-    body
+   ***
   end
   
   html= HTML.new
@@ -83,11 +71,10 @@ css is insert in head tag so that you should 'addchild head'.
 >></html>
 >>```
 
-
 # css class format
 ## name
 
-CSS.new (name)
+CSS.new (name)  
 *__name__* : string or symbol, css name 
 
  ```ruby
@@ -99,5 +86,5 @@ CSS.new :head
  ```
 >[result]
 >>```
->> head{}
+>> head{...}
 >>```
