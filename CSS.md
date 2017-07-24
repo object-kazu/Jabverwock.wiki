@@ -1,7 +1,8 @@
-# basic rule
+# Class CSS
 1. HTML class include css class.  
 2. if HTML class pressed,   
-css is insert in head tag so that you should 'addchild head'.  
+   css is insert in head tag so that you should 'add (child | member) head'.
+3. import css class as variable.
 
  ```ruby
   def self.header
@@ -71,10 +72,12 @@ css is insert in head tag so that you should 'addchild head'.
 >></html>
 >>```
 
-# css class format
-## name
+import css.
 
-CSS.new (name)  
+
+# Class CSS
+
+## initilize (name)
 *__name__* : string or symbol, css name 
 
  ```ruby
@@ -88,3 +91,11 @@ CSS.new :head
 >>```
 >> head{...}
 >>```
+
+
+## name
+
+
+
+## addCss (css)
+*__css__* : css class 
