@@ -1,11 +1,13 @@
 # Class CSS
 1. HTML class include css class.  
-  * css infulence HTML tag atrribute, id, name, and so on.  
+  * css infulence HTML tag.  
 2. if HTML class pressed,   
    css is insert in head tag so that you should 'add (child | member) head'.  
 3. import css class as variable.   
-   *  when css imported, tag attribute is ignore.  
+   *  when css imported, css name is override.  
 
+
+header tag need.  
  ```ruby
   def self.header
     head = HEAD.new
@@ -94,7 +96,10 @@ if you should use complicated css name, string is easy way.
 
  ```ruby
 
-div.sample h2 ~ p {border: 3px dotted #000000;}
+c = css.new ""
+n = "div.sample h2 ~ p"
+c.name = n
+c.color = "red"
 
  ```
 >[result]
@@ -147,7 +152,6 @@ css defualt name is depended on HTML class.
 >>			}
 >>		</style>
 >>```
-
 
 
 ## name
