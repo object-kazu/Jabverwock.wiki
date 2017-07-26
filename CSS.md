@@ -155,8 +155,8 @@ css defualt name is depended on HTML class.
 
 
 ## name
-set name of css.
-but, css class require name at initilizing.
+set name of css.  
+but, css class require name at initilizing.  
 if you want to use name method, write like following code.
 
  ```ruby
