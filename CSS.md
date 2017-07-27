@@ -214,9 +214,52 @@ if you use addCss method, css name is override.
 >></html>
 >>```
 
+## dpName
+copy css name.
 
-## dup
-## dupName
+ ```ruby
+      c = CSS.new :head
+      c2 = CSS.new c.dpName
+      assert_equal c2.name, 'head'
+ ```
+
+
+## addChildrenName
+connect css name by space.
+
+ ```ruby
+ c = CSS.new :head
+ c2 = CSS.new c.dpName
+ ccc = c2.addChildrenName "p"
+
+ assert_equal(ccc.name, "head p")
+ ```
+
+
+ ```ruby
+ c = CSS.new(:head).color "red"
+ c2 = CSS.new c.dpName
+ c2.addChildrenName("p").color("yellow")
+
+ assert_equal(c.str, "head {\ncolor: red;\n}")
+ assert_equal(c2.str, "head p {\ncolor: yellow;\n}")
+
+ ```
+
+
+## addMembersName
+connect css name by commma.
+
+ ```ruby
+ c = CSS.new :head
+ c2 = CSS.new c.dpName
+ ccc = c2.addMembersName "p"
+
+ assert_equal(ccc.name, "head, p")
+
+ ```
+
+
 ## css properties
 css property is method.
 
