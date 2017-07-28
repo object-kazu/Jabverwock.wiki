@@ -263,3 +263,22 @@ connect css name by commma.
 ## css properties
 css property is method.
 
+ ```ruby
+ ***
+  
+  html= HTML.new.attr(:id__example2)
+  c = CSS.new("#example1").color("blue").font_size "10"
+  html.addCss c
+
+ ***
+ ```
+>[result]
+>>```
+>>		<style>
+>>			#example1 {
+>>				color: blue;
+>>				font-size: 10;
+>>			}
+>>		</style>
+>>```
+
