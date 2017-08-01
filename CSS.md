@@ -218,46 +218,62 @@ if you use addCss method, css name is override.
 copy css name.
 
  ```ruby
-      c = CSS.new :head
-      c2 = CSS.new c.dpName
-      assert_equal c2.name, 'head'
+ html= HTML.new.attr(:id__example2)
+  c = CSS.new("#example1").color "blue"
+  
+  changed = CSS.new ""
+  changed.name = c.dpName
+  changed.color "red"
+  html.addCss changed
+  
  ```
 
 
 ## addChildrenName
 connect css name by space.
 
- ```ruby
- c = CSS.new :head
- c2 = CSS.new c.dpName
- ccc = c2.addChildrenName "p"
-
- assert_equal(ccc.name, "head p")
- ```
-
 
  ```ruby
- c = CSS.new(:head).color "red"
- c2 = CSS.new c.dpName
- c2.addChildrenName("p").color("yellow")
-
- assert_equal(c.str, "head {\ncolor: red;\n}")
- assert_equal(c2.str, "head p {\ncolor: yellow;\n}")
+ c = CSS.new("#example1").color "blue"
+  
+ cAdd = CSS.new c.addChildrenName ".sample"
+ cAdd.background_color "black"
 
  ```
+>[result]
+>>```
+>>		<style>
+>>			#example1 {
+>>				color: blue;
+>>			}
+>>			#example1 .sample {
+>>				background-color: black;
+>>			}
+>>		</style>
+>>```
 
 
 ## addMembersName
 connect css name by commma.
 
  ```ruby
- c = CSS.new :head
- c2 = CSS.new c.dpName
- ccc = c2.addMembersName "p"
-
- assert_equal(ccc.name, "head, p")
-
+ c = CSS.new("#example1").color "blue"
+    
+ cAdd = CSS.new c.addMembersName ".sample"
+ cAdd.background_color "white"
+  
+ html.addCss c, cAdd
+  
  ```
+>[result]
+>>```
+>>			#example1 {
+>>				color: blue;
+>>			}
+>>			#example1, .sample {
+>>				background-color: white;
+>>			}
+>>```
 
 
 ## css properties
