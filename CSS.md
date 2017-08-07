@@ -169,6 +169,35 @@ if you want to use name method, write like following code.
 >>head {\nfont-size: 10;}"
 >>```
 
+
+ ```ruby
+   CSS.new(:id__test).color "red"
+
+ ```
+>[result]
+>>```
+>>#test {\ncolor: red;}"
+>>```
+
+ ```ruby
+   CSS.new(:cls__test).color "red"
+
+ ```
+>[result]
+>>```
+>>.test {\ncolor: red;}"
+>>```
+
+ ```ruby
+   c = CSS.new("").color "red"
+   c.name = :id__test
+
+ ```
+>[result]
+>>```
+>>#test {\ncolor: red;}"
+>>```
+
 	
 ## addCss (css)
 import css class to HTML classes.  
